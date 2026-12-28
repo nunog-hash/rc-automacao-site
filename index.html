@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RC Automação</title>
+<meta name="claude:search" content="Site da RC Automação, empresa de engenharia eléctrica e automação do Funchal, Madeira. Abre com uma intro animada sobre a história da empresa e mostra áreas de trabalho, obras, uma casa inteligente interactiva, marcas e contactos. Tema claro e escuro, instalável como app.">
+<meta name="description" content="Automação industrial, quadros eléctricos, eficiência energética, domótica KNX e manutenção industrial. Funchal, Madeira, desde 2010.">
+<meta name="theme-color" content="#0B1131">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RC Automação">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="RC Automação">
+<meta property="og:description" content="Engenharia eléctrica e automação na Madeira, desde 2010.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rcautomacao.pt/">
+<meta property="og:image" content="https://rcautomacao.pt/icons/partilha.png">
+<meta property="og:locale" content="pt_PT">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-2048x2732.png">
+
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+/* tema: o escolhido pela pessoa, ou o do sistema */
+(function (d) {
+  var t = null; try { t = localStorage.getItem('rc-tema'); } catch (e) {}
+  if (!t && !d.dataset.theme) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (t) d.dataset.theme = t;
+  d.classList.add('js');
+  /* na versão de teste do GitHub, pedir aos motores de busca que não indexem */
+  if (/\.github\.io$/.test(location.hostname)) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">');
+  try { if (!sessionStorage.getItem('rc-intro') && location.hash.length < 2 && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on'); } catch (e) {}
+})(document.documentElement);
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Electrician","name":"RC Automação, Lda","url":"https://rcautomacao.pt/","telephone":"+351291624498","email":"geral@rcautomacao.pt","foundingDate":"2010-04-12","address":{"@type":"PostalAddress","streetAddress":"Rua do Engenho Velho, 35","postalCode":"9000-775","addressLocality":"Funchal","addressRegion":"Madeira","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"18:00"}],"sameAs":["https://www.facebook.com/rcautomacao/"]}
+</script>
+</head>
+<body>
+<a class="saltar" href="#inicio">Saltar para o conteúdo</a>
+<div id="intro" role="dialog" aria-label="A história da RC Automação" hidden></div>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="RC Automação, início"></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#areas">Áreas</a><a href="#casa">Casa inteligente</a><a href="#obras">Obras</a><a href="#historia">História</a><a href="#marcas">Marcas</a><a href="#contacto">Contacto</a>
+  </nav>
+  <div class="acts">
+    <button type="button" class="btn-i" id="instalar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Instalar app</span></button>
+    <button type="button" class="btn-i so" id="tema" aria-label="Mudar para tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lua" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="hero-t">
+    <h1>Engenharia eléctrica e automação na Madeira, desde 2010</h1>
+    <div class="hero-s">
+      <p>Projectamos, montamos, programamos e mantemos. Do quadro eléctrico à fábrica inteira, da moradia à estação de águas.</p>
+      <div class="cta"><a class="btn" href="#contacto">Falar connosco</a><a class="btn alt" href="#obras">Ver obras</a></div>
+      <p class="estado" data-estado></p>
+    </div>
+  </div>
+  <div class="tiles" id="tiles" role="group" aria-label="Áreas principais"></div>
+</section>
+
+<section id="areas" class="areas">
+  <div class="ar">
+    <div class="ar-c"><h2>Seis áreas, uma só equipa</h2><div class="ar-l" id="ar-l"></div></div>
+    <div class="ar-f" id="ar-f" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="casa" class="casa" aria-labelledby="casa-t">
+  <div class="cs-h">
+    <h2 id="casa-t">Uma casa que se governa sozinha</h2>
+    <p>Arraste a hora do dia ou escolha um cenário. É assim que a domótica KNX, os painéis e a bateria trabalham em conjunto.</p>
+  </div>
+  <dl class="cs-r" id="cs-r"></dl>
+  <div class="cs-cena" id="cs-cena"></div>
+  <div class="cs-c">
+    <div class="cs-cen" id="cs-cen" role="group" aria-label="Cenários"></div>
+    <div class="cs-dia">
+      <button type="button" id="cs-play" aria-label="Pausar o dia"></button>
+      <input type="range" id="cs-hora" min="0" max="1439" step="5" value="1110" aria-label="Hora do dia">
+      <output id="cs-out" for="cs-hora">18:30</output>
+    </div>
+    <div class="cs-tog" id="cs-tog" role="group" aria-label="Equipamentos"></div>
+    <p class="cs-n">Simulação ilustrativa, com 6 kW de painéis e bateria de 13,5 kWh.</p>
+  </div>
+</section>
+
+<section id="obras" class="obras">
+  <div class="ob-h"><h2>Obras feitas na Madeira</h2><div class="fil" id="fil" role="group" aria-label="Filtrar obras"></div></div>
+  <div class="ob-g" id="ob-g"></div>
+</section>
+
+<section id="historia" class="hist">
+  <div class="hs-h"><h2>Do primeiro logótipo ao Porto Santo</h2><button type="button" class="btn" id="rever">Rever a intro</button></div>
+  <ol class="hs" id="hs"></ol>
+  <div class="soc">
+    <div class="soc-t"><h3>Os sócios</h3><p>Raul Mendonça e Célio Sousa estão à frente da RC Automação, na Rua do Engenho Velho, em São Martinho, no Funchal.</p><a class="btn alt" href="#contacto">Marcar uma conversa</a></div>
+    <figure><img src="img/raul-mendonca.webp" alt="Retrato de Raul Mendonça" width="720" height="900" loading="lazy"><figcaption>Raul Mendonça<span>Sócio</span></figcaption></figure>
+    <figure><img src="img/celio-sousa.webp" alt="Retrato de Célio Sousa" width="720" height="900" loading="lazy"><figcaption>Célio Sousa<span>Sócio</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="marcas" class="marcas">
+  <div class="mc"><h2>Certificados nas marcas que instalamos</h2>
+  <ul class="cert">
+    <li><b>Tesla Powerwall</b>Instalador certificado na Madeira</li>
+    <li><b>KNX</b>Instaladores e integradores certificados</li>
+    <li><b>Huawei</b>Instalador certificado de sistemas fotovoltaicos</li>
+  </ul></div>
+  <div class="mq" id="mq"></div>
+</section>
+
+<section id="contacto" class="cont">
+  <div class="ct-i">
+    <h2>Fale connosco</h2>
+    <p class="estado" data-estado></p>
+    <a class="tel" href="tel:+351291624498">291 624 498</a><small>Chamada para a rede fixa nacional</small>
+    <a class="tel" href="tel:+351915686679">915 686 679</a><small>Chamada para a rede móvel nacional</small>
+    <a class="mail" href="mailto:geral@rcautomacao.pt">geral@rcautomacao.pt</a>
+    <address>Rua do Engenho Velho, 35<br>9000-775 Funchal<br><a href="https://goo.gl/maps/t7PRqaQj3do1KQKK8" target="_blank" rel="noopener">Abrir no mapa</a></address>
+    <p class="hor">Segunda a sexta<br>08:00 às 13:00 e 14:00 às 18:00</p>
+  </div>
+  <form id="form" class="ct-f" novalidate>
+    <div class="f2"><label for="f-nome">Nome<input id="f-nome" name="nome" autocomplete="name" required></label>
+    <label for="f-tel">Telefone<input id="f-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+    <label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label for="f-ass">Assunto<select id="f-ass" name="assunto"></select></label>
+    <label for="f-msg">Mensagem<textarea id="f-msg" name="mensagem" rows="4" required></textarea></label>
+    <label class="chk" for="f-ok"><input id="f-ok" name="consentimento" type="checkbox" required><span>Autorizo a RC Automação a guardar estes dados para responder ao meu contacto. <a href="privacidade.html">Política de privacidade</a></span></label>
+    <button class="btn esc" type="submit">Preparar e-mail</button>
+    <div class="f-msg" id="f-out" role="status"></div>
+  </form>
+</section>
+</main>
+
+<footer class="pe">
+  <div class="pe-l" id="pe-l"></div>
+  <div class="pe-n">
+    <a href="privacidade.html">Política de privacidade</a>
+    <a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener">Livro de Reclamações</a>
+    <a href="https://rcautomacao.pt/wp-content/uploads/2023/06/Ficha_Projeto_III-rc.pdf" target="_blank" rel="noopener">Ficha de projecto</a>
+    <a href="https://www.facebook.com/rcautomacao/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.youtube.com/channel/UCYkryQvFOWMfM2L7sBgQhYQ" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <img class="pe-c" src="img/cofinanciado.png" alt="Cofinanciado por: Madeira 14-20, Região Autónoma da Madeira, Portugal 2020 e União Europeia, Fundo Europeu de Desenvolvimento Regional" width="809" height="72" loading="lazy">
+  <p>© <span id="ano">2026</span> RC Automação, Lda. Todos os direitos reservados.</p>
+</footer>
+
+<nav class="tab" aria-label="Navegação da app" id="tab"></nav>
+<dialog id="obra" aria-labelledby="obra-t"></dialog>
+<dialog id="ios" class="ios" aria-labelledby="ios-t"></dialog>
+
+<script src="js/logo-data.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/site.js"></script>
+<script src="js/casa.js"></script>
+<script src="js/intro.js"></script>
+</body>
+</html>

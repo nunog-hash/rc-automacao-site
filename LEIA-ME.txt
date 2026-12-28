@@ -1,0 +1,25 @@
+SITE RC AUTOMAÇÃO
+
+Publicar
+1. Enviar esta pasta para o alojamento, por exemplo para rcautomacao.pt/novo, para ver antes de trocar.
+2. Precisa de HTTPS, para poder ser instalado como app.
+3. Ao trocar o site antigo, manter a pasta wp-content/uploads. A Ficha de Projecto (PDF) está lá.
+
+Alterar textos, obras, marcas e dias de fecho
+js/dados.js
+
+Formulário
+enviar.php envia para geral@rcautomacao.pt, com o remetente site@rcautomacao.pt.
+Criar esse endereço no alojamento, ou mudar as duas linhas no início do ficheiro.
+
+Depois de cada alteração
+Em sw.js, mudar 'rc-1' para 'rc-2', e assim por diante, para as apps instaladas actualizarem.
+
+Ver a intro outra vez
+Acrescentar ?intro=full ao endereço. Para a saltar, ?intro=nao
+
+Logótipo
+icons/logo-claro.svg e icons/logo-escuro.svg, a partir do PDF de 2023.
+
+Letra
+Jost, licença livre SIL OFL (fonts/LICENCA-Jost.txt).
