@@ -12,6 +12,8 @@
   head.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') lg.play(); });
   const foot = RC.logo($('#pe-l'));
   seen($('#pe-l'), () => foot.play(), .4);
+  /* palavra do logótipo, a toda a largura do topo */
+  { const N = RC_LOGO.new; $('#wm').innerHTML = `<svg viewBox="1 23.6 206 24.7" aria-hidden="true">${[N.R, N.C, N.til, N.ced].map(d => `<path class="rc-a" d="${d}"/>`).join('')}${N.letters.map(d => `<path class="rc-t" d="${d}"/>`).join('')}</svg>`; }
 
   /* ---------- tema ---------- */
   const tb = $('#tema');
@@ -52,46 +54,46 @@
   }
   estado(); setInterval(estado, 60000);
 
-  /* ---------- quadros do topo ---------- */
+  /* ---------- quadros do topo: os do logótipo, que se abrem um a um ---------- */
   const tiles = $('#tiles'), four = RC.AREAS.slice(0, 4);
-  tiles.innerHTML = four.map((a, i) => `<button type="button" class="tile" data-i="${i}" aria-pressed="${!i}">
-    <img src="img/${a.img}.webp" alt="" ${i ? '' : 'fetchpriority="high"'}>${RC.sinal(a.id)}<span class="tl"><b>${a.nome}</b><i>${a.curto}</i></span></button>`).join('');
-  const tl = $$('.tile', tiles);
-  let ti = 0, tt = 0;
+  tiles.innerHTML = four.map((a, i) => `<button type="button" class="tile" data-i="${i}" aria-pressed="false"><img src="img/${a.img}.webp" alt="">${RC.sinal(a.id)}<span class="tl">${a.nome}</span></button>`).join('');
+  const tl = $$('.tile', tiles); let ti = -1, tt = 0;
   const pick = i => { ti = i; document.dispatchEvent(new CustomEvent('rc:quadro', { detail: i })); tl.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); };
   const auto = () => { clearInterval(tt); if (!reduced) tt = setInterval(() => { if (!document.hidden && !root.classList.contains('intro-on')) pick((ti + 1) % 4); }, 4200); };
   tl.forEach((b, i) => {
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearInterval(tt); pick(i); } });
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { clearInterval(tt); pick(i); } });
-    b.addEventListener('click', () => {
-      clearInterval(tt);
-      if (ti === i) { openArea(i); $('#areas').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } else pick(i);
-    });
+    b.addEventListener('click', () => { clearInterval(tt); if (ti === i) { openArea(i); $('#areas').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } else pick(i); });
   });
-  tiles.addEventListener('pointerleave', auto); auto();
+  tiles.addEventListener('pointerleave', auto);
+  document.addEventListener('rc:pronto', () => { pick(-1); clearInterval(tt); setTimeout(() => { if (ti < 0) pick(0); auto(); }, 650); });
 
-  /* ---------- áreas ---------- */
-  const al = $('#ar-l'), af = $('#ar-f');
-  al.innerHTML = RC.AREAS.map((a, i) => `<div class="a" data-i="${i}"><h3><button type="button" id="a-b${i}" aria-expanded="false" aria-controls="a-p${i}">${RC.sinal(a.id)}<span>${a.nome}</span></button></h3>
-    <div class="a-p" id="a-p${i}" role="region" aria-labelledby="a-b${i}"><div><img class="a-m" src="img/${a.img}.webp" alt="" loading="lazy"><p>${a.txt}</p><ul>${a.lista.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div>`).join('');
-  const as = $$('.a', al); let ai = -1;
-  function openArea(i) {
-    if (i === ai) return; ai = i;
-    as.forEach((e, j) => { e.classList.toggle('on', i === j); $('button', e).setAttribute('aria-expanded', i === j); $('.a-p', e).inert = i !== j; });
-    const im = document.createElement('div'); im.className = 'ar-i';
-    im.innerHTML = `<img src="img/${RC.AREAS[i].img}.webp" alt="">${RC.sinal(RC.AREAS[i].id)}`;
-    af.append(im);
-    const old = $$('.ar-i', af).slice(0, -1);
-    if (reduced || !old.length) old.forEach(e => e.remove());
-    else im.animate({ clipPath: ['polygon(50% 50%,50% 50%,50% 50%,50% 50%)', 'polygon(50% -60%,160% 50%,50% 160%,-60% 50%)'] }, { duration: 750, easing: 'cubic-bezier(.7,0,.2,1)' }).finished.then(() => old.forEach(e => e.remove()), () => { });
+  /* ---------- passos ---------- */
+  $('.ps-t').innerHTML = RC.PASSOS.map(([v, x]) => `<li><h3>${v}</h3><p>${x}</p></li>`).join('');
+  $('.ps-m').innerHTML = four.map(a => `<i>${RC.sinal(a.id)}</i>`).join('');
+
+  /* ---------- áreas: seis quadros, um painel ---------- */
+  const at = $('#ar-t'), ap = $('#ar-p');
+  at.innerHTML = RC.AREAS.map((a, i) => `<button type="button" role="tab" id="t${i}" aria-controls="ar-p" data-i="${i}">${RC.sinal(a.id)}<span>${a.nome}</span></button>`).join('');
+  const ab = $$('button', at); let ai = -1;
+  function openArea(i, foco) {
+    if (i === ai) return; const old = $('.ap', ap), dir = i > ai ? 1 : -1; ai = i; const a = RC.AREAS[i];
+    ab.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; }); if (foco) ab[i].focus();
+    ap.setAttribute('aria-labelledby', 't' + i);
+    const n = document.createElement('div'); n.className = 'ap';
+    n.innerHTML = `<div class="ap-f"><img src="img/${a.img}.webp" alt="">${RC.sinal(a.id)}</div><div class="ap-t"><h3>${a.nome}</h3><p>${a.txt}</p><ul>${a.lista.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+    ap.append(n); if (old) old.remove();
+    if (!old || reduced) return;
+    $('.ap-f', n).animate({ clipPath: ['polygon(50% 50%,50% 50%,50% 50%,50% 50%)', 'polygon(50% -60%,160% 50%,50% 160%,-60% 50%)'] }, { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)' });
+    $$('.ap-t > h3, .ap-t > p, .ap-t li', n).forEach((e, k) => e.animate({ opacity: [0, 1], transform: [`translateX(${dir * 26}px)`, 'none'] }, { duration: 480, delay: 60 + k * 28, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'backwards' }));
   }
-  as.forEach((e, i) => $('button', e).addEventListener('click', () => openArea(i)));
+  ab.forEach((b, i) => { b.addEventListener('click', () => openArea(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); openArea((i + d + 6) % 6, true); } }); });
   openArea(0);
 
   /* ---------- obras ---------- */
   const og = $('#ob-g'), fil = $('#fil'), nomeCat = Object.fromEntries(RC.AREAS.map(a => [a.id, a.nome]));
   fil.innerHTML = RC.CATS.map(([k, n], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${n}</button>`).join('');
-  og.innerHTML = RC.OBRAS.map((o, i) => `<button type="button" class="ob" data-i="${i}" data-c="${o.cat}" style="--r:${o.r};view-transition-name:ob${i}">
+  og.innerHTML = RC.OBRAS.map((o, i) => `<button type="button" class="ob" data-i="${i}" data-c="${o.cat}" style="--r2:${o.r};view-transition-name:ob${i}">
     <img src="img/${o.img}.webp" alt="" loading="lazy"><span class="ob-t">${o.kw ? `<em>${o.kw}</em>` : ''}<b>${o.nome}</b><i>${nomeCat[o.cat]}</i></span></button>`).join('');
   fil.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -113,9 +115,9 @@
 
   /* ---------- história ---------- */
   const O = RC_LOGO.old;
-  const antigo = `<svg viewBox="20 0 1940 530" role="img" aria-label="Primeiro logótipo da RC Automação"><rect x="514" y="28" width="1420" height="279" fill="#fff"/><g fill="#EE667A">${O.letters.map(d => `<path d="${d}"/>`).join('')}</g><g fill="none" stroke="#EE667A" stroke-width="7">${O.wires.map(w => `<path d="M${w[0]} 28V${w[1]}"/>`).join('')}<path d="M1453 498H1533M1573 420L1655 459 1573 497M1770 420L1813 463 1770 506 1727 463ZM1852 500L1890 422 1928 500"/></g></svg>`;
+  const antigo = `<svg viewBox="20 0 1940 530" role="img" aria-label="Primeiro logótipo da RC Automação"><rect x="514" y="28" width="1420" height="279" fill="#fff"/><g fill="#fff">${O.letters.slice(0, 2).map(d => `<path d="${d}"/>`).join('')}</g><g fill="#00A4E0">${O.letters.slice(2).map(d => `<path d="${d}"/>`).join('')}</g><g fill="none" stroke="#fff" stroke-width="7">${O.wires.map(w => `<path d="M${w[0]} 28V${w[1]}"/>`).join('')}<path d="M1453 498H1533M1573 420L1655 459 1573 497M1770 420L1813 463 1770 506 1727 463ZM1852 500L1890 422 1928 500"/></g></svg>`;
   const solar = `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="#00A4E0"/><circle cx="300" cy="74" r="38" fill="#fff"/><path d="M0 176H400V260H0Z" fill="#19255B"/>${[0, 1, 2].map(k => `<g transform="translate(${28 + k * 122} 120)"><path d="M26 0H118L92 92H0Z" fill="#0B1131" stroke="#fff" stroke-width="3"/><path d="M57 0L31 92M87 0L61 92M17 31H109M9 61H101" stroke="#fff" stroke-width="1.6"/></g>`).join('')}</svg>`;
-  $('#hs').innerHTML = RC.HISTORIA.map((h, i) => `<li>${RC.sinal(h.s)}<b>${h.ano}</b><div class="hs-v ${h.logo || ''}">${h.logo === 'antigo' ? antigo : h.logo === 'novo' ? '<div class="nv"></div>' : h.ano === '2026' ? solar : `<img src="img/ecm.webp" alt="Painéis solares na cobertura da Empresa de Cervejas da Madeira" loading="lazy">`}</div><p>${h.t}${h.url ? ` <a href="${h.url}" target="_blank" rel="noopener">${h.lig}</a>` : ''}</p></li>`).join('');
+  $('#hs').innerHTML = RC.HISTORIA.map((h, i) => `<li><div class="hs-v ${h.logo || ''}">${h.logo === 'antigo' ? antigo : h.logo === 'novo' ? '<div class="nv"></div>' : h.ano === '2026' ? solar : `<img src="img/ecm.webp" alt="Painéis solares na cobertura da Empresa de Cervejas da Madeira" loading="lazy">`}</div><div class="hs-a">${RC.sinal(h.s)}<b>${h.ano}</b></div><p>${h.t}${h.url ? ` <a href="${h.url}" target="_blank" rel="noopener">${h.lig}</a>` : ''}</p></li>`).join('');
   const nv = RC.logo($('.nv')); seen($('.nv'), () => nv.play(), .6);
   const lis = $$('#hs li'), hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); hio.unobserve(e.target); } }), { threshold: .35 });
   lis.forEach(l => hio.observe(l));
@@ -183,7 +185,4 @@
   });
   if ('serviceWorker' in navigator && !framed && (location.protocol === 'https:' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('sw.js').catch(() => { });
 
-  /* ---------- entrada do topo, quando a intro abre ---------- */
-  const enter = () => root.classList.add('pronto');
-  document.addEventListener('rc:abrir', enter); document.addEventListener('rc:pronto', enter);
 })();

@@ -40,9 +40,9 @@
 <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-1668x2388.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-2048x2732.png">
 
-<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rc-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script>
 /* tema: o escolhido pela pessoa, ou o do sistema */
 (function (d) {
@@ -63,8 +63,9 @@
 <a class="saltar" href="#inicio">Saltar para o conteúdo</a>
 <div id="intro" role="dialog" aria-label="A história da RC Automação" hidden></div>
 
-<header class="top">
+<header class="top hm">
   <a class="logo" href="#inicio" aria-label="RC Automação, início"></a>
+  <span class="lema" aria-hidden="true">Engenharia eléctrica e automação</span>
   <nav class="nav" aria-label="Principal">
     <a href="#areas">Áreas</a><a href="#casa">Casa inteligente</a><a href="#obras">Obras</a><a href="#historia">História</a><a href="#marcas">Marcas</a><a href="#contacto">Contacto</a>
   </nav>
@@ -77,28 +78,29 @@
 
 <main>
 <section id="inicio" class="hero">
-  <div class="hero-t">
-    <h1><span class="vh">Engenharia eléctrica e automação na Madeira, desde 2010</span><span class="man" id="manchete" aria-hidden="true"></span><span class="fixo" aria-hidden="true">na Madeira, desde 2010</span></h1>
-    <div class="hero-s">
-      <p>Engenharia eléctrica e automação, feitas no Funchal para casas, hotéis, fábricas e redes de água.</p>
-      <div class="cta"><a class="btn" href="#contacto">Falar connosco</a><a class="btn alt" href="#obras">Ver obras</a></div>
-      <p class="estado" data-estado></p>
-    </div>
+  <div class="lk">
+    <div class="tiles" id="tiles" role="group" aria-label="Áreas principais"></div>
+    <div class="wm" id="wm"></div>
   </div>
-  <div class="tiles" id="tiles" role="group" aria-label="Áreas principais"></div>
+  <div class="hero-t">
+    <h1><span class="vh">RC Automação, engenharia eléctrica e automação na Madeira</span><span class="man" id="manchete" aria-hidden="true"></span></h1>
+    <p>Na Madeira, desde 2010. Para casas, hotéis, fábricas e redes de água.</p>
+    <div class="hero-c"><div class="cta"><a class="btn" href="#contacto">Falar connosco</a><a class="btn alt" href="#obras">Ver obras</a></div><p class="estado" data-estado></p></div>
+  </div>
 </section>
 
-<div class="fios" id="fios">
-  <canvas aria-hidden="true"></canvas>
-  <p id="frase">Projectamos, montamos, programamos e mantemos. Do quadro eléctrico à fábrica inteira, da moradia à estação de águas, chave na mão.</p>
-  <span class="fi-d" aria-hidden="true"></span>
-</div>
+<section class="passos" id="passos" aria-label="Como trabalhamos">
+  <div class="ps">
+    <svg id="ps-s" viewBox="-60 -60 120 120" aria-hidden="true"><path/></svg>
+    <ol class="ps-t"></ol>
+    <div class="ps-m" aria-hidden="true"></div>
+  </div>
+</section>
 
 <section id="areas" class="areas">
-  <div class="ar">
-    <div class="ar-c"><h2>Seis áreas, uma só equipa</h2><div class="ar-l" id="ar-l"></div></div>
-    <div class="ar-f" id="ar-f" aria-hidden="true"></div>
-  </div>
+  <h2>Seis áreas, uma só equipa</h2>
+  <div class="ar-t" id="ar-t" role="tablist" aria-label="Áreas"></div>
+  <div class="ar-p" id="ar-p" role="tabpanel"></div>
 </section>
 
 <section id="casa" class="casa" aria-labelledby="casa-t">
@@ -126,7 +128,7 @@
 </section>
 
 <section id="historia" class="hist">
-  <div class="hs-h"><h2>Do primeiro logótipo ao Porto Santo</h2><button type="button" class="btn" id="rever">Rever a intro</button></div>
+  <div class="hs-h"><h2>A história em quatro sinais</h2><button type="button" class="btn" id="rever">Rever a intro</button></div>
   <ol class="hs" id="hs"></ol>
   <div class="soc">
     <div class="soc-t"><h3>Os sócios</h3><p>Raul Mendonça e Célio Sousa estão à frente da RC Automação, na Rua do Engenho Velho, em São Martinho, no Funchal.</p><a class="btn alt" href="#contacto">Marcar uma conversa</a></div>
@@ -185,12 +187,12 @@
 <dialog id="obra" aria-labelledby="obra-t"></dialog>
 <dialog id="ios" class="ios" aria-labelledby="ios-t"></dialog>
 
-<script src="js/logo-data.js?v=2"></script>
-<script src="js/logo.js?v=2"></script>
-<script src="js/dados.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
-<script src="js/casa.js?v=2"></script>
-<script src="js/mexer.js?v=2"></script>
-<script src="js/intro.js?v=2"></script>
+<script src="js/logo-data.js?v=3"></script>
+<script src="js/logo.js?v=3"></script>
+<script src="js/dados.js?v=3"></script>
+<script src="js/site.js?v=3"></script>
+<script src="js/casa.js?v=3"></script>
+<script src="js/mexer.js?v=3"></script>
+<script src="js/intro.js?v=3"></script>
 </body>
 </html>

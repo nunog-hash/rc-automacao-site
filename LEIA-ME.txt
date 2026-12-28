@@ -13,7 +13,7 @@ enviar.php envia para geral@rcautomacao.pt, com o remetente site@rcautomacao.pt.
 Criar esse endereço no alojamento, ou mudar as duas linhas no início do ficheiro.
 
 Depois de cada alteração
-Em sw.js, mudar 'rc-2' para 'rc-3', e assim por diante, para as apps instaladas actualizarem.
+Em sw.js, mudar 'rc-3' para 'rc-4', e assim por diante, para as apps instaladas actualizarem.
 
 Ver a intro outra vez
 Acrescentar ?intro=full ao endereço. Para a saltar, ?intro=nao
@@ -22,7 +22,8 @@ Logótipo
 icons/logo-claro.svg e icons/logo-escuro.svg, a partir do PDF de 2023.
 
 Letra
-Marcellus nos títulos e Jost nos textos, ambas com licença livre SIL OFL (ver pasta fonts).
+Títulos: RC Display, feita para este site com as letras do logótipo actual (derivada da Jost, licença livre SIL OFL).
+Textos: Jost. Ver a pasta fonts.
 
 Música
 audio/intro.mp3 é uma peça original, composta para esta intro. Não usa gravações de terceiros.
