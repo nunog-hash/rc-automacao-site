@@ -40,6 +40,9 @@ RC.AREAS = [
     lista: ['Provisórios de obra', 'Armários equipados', 'Quadros de contagem com TI', 'Invólucros modulares', 'Protecção de baixa tensão', 'Protecção e controlo de motores', 'Variadores de velocidade', 'Arrancadores progressivos', 'Acessórios para quadros', 'Cabos técnicos, de sinal e de potência', 'UPS', 'Geradores'] }
 ];
 
+/* manchete do topo: uma frase por quadro, pela ordem dos quadros */
+RC.MANCHETES = ['Montamos quadros eléctricos', 'Baixamos o consumo de energia', 'Automatizamos fábricas e águas', 'Mantemos a indústria a andar'];
+
 const QUADRO = 'Projectamos e montamos à medida quadros de baixa tensão, de automação, de coluna, de passeio e provisórios de obra. Todos saem de fábrica ensaiados e com a documentação legal.';
 /* r: proporção na grelha (largura / altura) */
 RC.OBRAS = [

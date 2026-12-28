@@ -8,7 +8,7 @@
   const mix = (a, b, p) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], p))).join()})`;
 
   /* capítulos: início em segundos. Mudar aqui para um ritmo mais lento ou mais rápido */
-  const CH = [0, 8.4, 14.4, 20.4], FIM = 25.2, TOTAL = 26.8, DUO = 4.9;   /* DUO: instante em que entram os sócios */
+  const CH = [0, 8.4, 14.4, 20.4], FIM = 26.4, TOTAL = 28, DUO = 4.9;   /* DUO: instante em que entram os sócios */
   const TXT = [
     ['2010', 'Nasce a RC Automação, no Funchal, a 12 de Abril.'],
     ['2010', 'À frente da casa, os dois sócios: Raul Mendonça e Célio Sousa.'],
@@ -38,7 +38,7 @@
 
   el.innerHTML = `
     <div class="i-cols"><i></i><i></i><i></i><i></i></div>
-    <div class="i-duo"><figure><img src="img/raul-mendonca.webp" alt=""></figure><figure><img src="img/celio-sousa.webp" alt=""></figure></div>
+    <div class="i-duo">${[['raul-mendonca', 2], ['celio-sousa', 3]].map(([n, k]) => `<figure><div class="i-q">${glyphSVG(k)}</div><img src="img/${n}.webp" alt=""></figure>`).join('')}</div>
     <div class="i-ph"><img src="img/ecm.webp" alt=""><span>Empresa de Cervejas da Madeira</span></div>
     <div class="i-ph"><img src="img/bombas.webp" alt=""><span>Estação Elevatória dos Socorridos</span></div>
     <svg class="i-stage" viewBox="-480 -150 960 300" aria-hidden="true">
@@ -63,7 +63,8 @@
     <div class="i-short"></div>
     <div class="i-text">${TXT.map((c, i) => `<div class="i-c"><b><span>${c[0]}</span></b><p>${i === 2 ? `<span class="i-31" aria-hidden="true">${'<i></i>'.repeat(31)}</span>` : ''}${c[1]}</p></div>`).join('')}</div>
     <div class="i-bar">${TXT.slice(0, 4).map((c, i) => `<button type="button" data-ch="${i}" aria-label="Capítulo ${i + 1}: ${['2010', '2021', '2023', '2026'][i]}">${glyphSVG(i)}</button>`).join('')}
-      <button type="button" class="i-skip">Saltar intro</button></div>`;
+      <button type="button" class="i-som" aria-label="Ligar a música"></button><button type="button" class="i-skip">Saltar intro</button></div>
+    <div class="i-gate" hidden><button type="button" class="g-on"><svg viewBox="0 0 400 120" aria-hidden="true"><path class="g-l" d="M-2000 60H168"/><path class="g-r" d="M232 60H2400"/><path class="g-a" d="M168 14V106"/><path class="g-b" d="M232 14V106"/><path class="g-c" d="M168 60H232"/></svg><b>Ligar</b><span>com música</span></button><button type="button" class="g-off">Ver sem som</button></div>`;
 
   const $ = s => el.querySelector(s), $$ = s => [...el.querySelectorAll(s)];
   const cols = $$('.i-cols i'), ph = $$('.i-ph'), stage = $('.i-stage'), chs = $$('.i-c'), duo = $$('.i-duo figure'), bars = $$('.i-bar [data-ch]');
@@ -164,8 +165,10 @@
     duo.forEach((f, i) => {
       const p = back(seg(t, dt + i * .14, dt + .6 + i * .14));
       show(f, p > 0 && t < out1);
-      f.style.transform = `scale(${Math.max(.001, p)})`;
-      f.firstElementChild.style.transform = `scale(${lerp(1.16, 1.02, seg(t, dt, dt + 3.4))})`;
+      const z = seg(t, dt, dt + 3.8), up = out(seg(t, dt + .2 + i * .14, dt + 1 + i * .14));
+      f.firstElementChild.style.transform = `scale(${Math.max(.001, p)})`;
+      f.querySelector('svg').style.transform = `rotate(${i ? 0 : z * 90}deg) scale(${1 + z * .22})`;
+      f.lastElementChild.style.transform = `translateY(${(1 - up) * 100}%) scale(${lerp(1, 1.05, z)})`;
     });
     stage.style.opacity = t < out1 ? 1 - seg(t, DUO - .4, DUO) : seg(t, CH[2] - .15, CH[2] + .3);
     const wd = inOut(seg(t, CH[3] - .35, CH[3] + .9)), gone = inOut(seg(t, FIM - .5, FIM + .15));
@@ -199,6 +202,20 @@
   }
 
   /* ---------- leitor ---------- */
+  /* ---------- música: só pode começar depois de um toque da pessoa ---------- */
+  const mus = new Audio(); mus.preload = 'auto';
+  /* em memória, para se poder saltar de capítulo em qualquer alojamento */
+  fetch('audio/intro.mp3').then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => { mus.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); }).catch(() => { mus.src = 'audio/intro.mp3'; });
+  let certo = 0;
+  const bs = $('.i-som'), ICO = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/>${on ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+  function som(on) {
+    RC.som = on; bs.innerHTML = ICO(on); bs.setAttribute('aria-label', on ? 'Desligar a música' : 'Ligar a música');
+    document.dispatchEvent(new Event('rc:som'));
+    if (on && run && mode === 'full') { mus.currentTime = Math.min(t, 31); mus.play().catch(() => { }); } else if (!on) mus.pause();
+  }
+  const acerta = () => { if (RC.som && run && mode === 'full') { mus.currentTime = Math.min(t, 31); if (!paused) mus.play().catch(() => { }); } };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) mus.pause(); else acerta(); });
+
   let t = 0, run = false, paused = false, last = 0, raf = 0, mode = 'full', short = null;
   function finish() {
     run = false; cancelAnimationFrame(raf);
@@ -212,7 +229,14 @@
   function loop(now) {
     if (!run) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!paused) t += dt;
+    if (!paused) {
+      t += dt;
+      /* a imagem acerta-se pela música aos poucos; se a diferença for grande, é a música que salta */
+      if (RC.som && mode === 'full' && !mus.paused && !mus.seeking) {
+        const e = mus.currentTime - t;
+        if (Math.abs(e) < .3) t += e * .12; else if (now - certo > 900) { certo = now; mus.currentTime = Math.min(t, 31); }
+      }
+    }
     if (mode === 'full') {
       draw(Math.min(t, TOTAL)); if (t > FIM + .7) reveal(); if (t >= TOTAL) return finish();
     } else {
@@ -228,41 +252,53 @@
     h.style.setProperty('--logo', mix(WHITE, INK, seg(s, 2.3, 2.9)));
   }
   function start(which) {
-    mode = which; t = 0; paused = false; told = false; run = true;
+    clearTimeout(espera); $('.i-gate').hidden = true; el.classList.remove('g-fecha'); mode = which; t = 0; paused = false; told = false; run = true;
     window.scrollTo(0, 0); INK = inkTarget();
     el.hidden = false; el.dataset.mode = which; document.documentElement.classList.add('intro-on');
     measure();
     if (which === 'short') { short = short || RC.logo($('.i-short')); drawShort(0); } else { stage.style.transform = ''; draw(0); }
     last = performance.now(); raf = requestAnimationFrame(loop);
+    if (which === 'full') acerta();
   }
-  const goTo = i => { if (i > 3) t = Math.max(t, FIM); else t = i <= 0 ? 0 : CH[i] - .3; };
+  /* antes do filme: o contacto aberto, que se fecha ao toque */
+  let espera = 0;
+  function porta() {
+    mode = 'full'; t = 0; el.hidden = false; el.dataset.mode = 'full'; document.documentElement.classList.add('intro-on'); draw(0);
+    const g = $('.i-gate'); g.hidden = false;
+    const vai = on => { clearTimeout(espera); if (g.dataset.ido) return; g.dataset.ido = 1; el.classList.add('g-fecha'); if (on) { mus.currentTime = 0; mus.volume = 0; mus.play().then(() => { mus.pause(); mus.volume = 1; }, () => { mus.volume = 1; }); } som(on); setTimeout(() => { delete g.dataset.ido; start('full'); }, 620); };
+    $('.g-on').onclick = () => vai(true); $('.g-off').onclick = () => vai(false);
+    espera = setTimeout(() => vai(false), 9000);
+  }
+  const goTo = i => { if (i > 3) t = Math.max(t, FIM); else t = i <= 0 ? 0 : CH[i] - .3; acerta(); };
   const now = () => { let k = 0; CH.forEach((c, i) => { if (t >= c - .31) k = i; }); return k; };
 
   let held = 0;
-  el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; paused = true; held = performance.now(); });
+  el.addEventListener('pointerdown', e => { if (!run || e.target.closest('button')) return; paused = true; mus.pause(); held = performance.now(); });
   el.addEventListener('pointerup', e => {
+    if (!run) return;
     if (e.target.closest('button') || mode === 'short') { paused = false; return; }
-    paused = false;
+    paused = false; acerta();
     if (performance.now() - held < 260 && t < FIM) goTo(e.clientX > innerWidth * .33 ? now() + 1 : now() - (t - CH[now()] > 1.2 ? 0 : 1));
   });
   el.addEventListener('pointercancel', () => { paused = false; });
-  $('.i-skip').addEventListener('click', () => { t = Math.max(t, FIM); });
+  $('.i-skip').addEventListener('click', () => goTo(4));
+  bs.addEventListener('click', () => som(!RC.som)); som(false);
   bars.forEach(b => b.addEventListener('click', () => goTo(+b.dataset.ch)));
   addEventListener('keydown', e => {
     if (!run || mode !== 'full') return;
-    if (e.key === 'Escape') t = Math.max(t, FIM);
+    if (e.key === 'Escape') goTo(4);
     if (e.key === 'ArrowRight') goTo(now() + 1);
     if (e.key === 'ArrowLeft') goTo(now() - 1);
-    if (e.key === ' ' && !e.target.closest('button')) { paused = !paused; e.preventDefault(); }
+    if (e.key === ' ' && !e.target.closest('button')) { paused = !paused; if (paused) mus.pause(); else acerta(); e.preventDefault(); }
   });
   addEventListener('resize', () => { if (run) measure(); });
 
-  RC.intro = { start, draw: x => { run = false; draw(x); }, TOTAL, CH, FIM, el, measure };
+  RC.intro = { start, som, musica: mus, porta, draw: x => { run = false; draw(x); }, TOTAL, CH, FIM, el, measure };
 
   /* primeira visita: filme completo; visitas seguintes: só o logótipo; mesma sessão: nada */
   let visto = null, sessao = null;
   try { visto = localStorage.getItem('rc-intro'); sessao = sessionStorage.getItem('rc-intro'); } catch (e) { }
   const pedido = /[?&]intro=(\w+)/.exec(location.search);
   if (pedido && pedido[1] === 'nao' || RC.reduced() || (sessao && !pedido) || location.hash.length > 1) finish();
-  else start(visto && !pedido ? 'short' : 'full');
+  else if (visto && !pedido) start('short'); else porta();
 })();

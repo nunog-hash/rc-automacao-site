@@ -58,7 +58,7 @@
     <img src="img/${a.img}.webp" alt="" ${i ? '' : 'fetchpriority="high"'}>${RC.sinal(a.id)}<span class="tl"><b>${a.nome}</b><i>${a.curto}</i></span></button>`).join('');
   const tl = $$('.tile', tiles);
   let ti = 0, tt = 0;
-  const pick = i => { ti = i; tl.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); };
+  const pick = i => { ti = i; document.dispatchEvent(new CustomEvent('rc:quadro', { detail: i })); tl.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); };
   const auto = () => { clearInterval(tt); if (!reduced) tt = setInterval(() => { if (!document.hidden && !root.classList.contains('intro-on')) pick((ti + 1) % 4); }, 4200); };
   tl.forEach((b, i) => {
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearInterval(tt); pick(i); } });
@@ -119,7 +119,10 @@
   const nv = RC.logo($('.nv')); seen($('.nv'), () => nv.play(), .6);
   const lis = $$('#hs li'), hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); hio.unobserve(e.target); } }), { threshold: .35 });
   lis.forEach(l => hio.observe(l));
-  $('#rever').addEventListener('click', () => RC.intro.start('full'));
+  $('#rever').addEventListener('click', () => { RC.intro.som(true); RC.intro.start('full'); });
+  const sb = $('#som');
+  sb.addEventListener('click', () => RC.intro.som(!RC.som));
+  document.addEventListener('rc:som', () => { sb.dataset.on = !!RC.som; sb.setAttribute('aria-label', RC.som ? 'Desligar o som' : 'Ligar o som'); });
 
   /* ---------- marcas ---------- */
   $('#mq').innerHTML = RC.MARCAS.map((l, i) => { const u = h => `<ul ${h ? 'aria-hidden="true"' : ''}>${l.map(m => `<li>${m}</li>`).join('')}</ul>`; return `<div class="mq-r" data-r="${i}">${u()}${u(1)}</div>`; }).join('');

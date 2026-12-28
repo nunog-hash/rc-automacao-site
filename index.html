@@ -40,8 +40,9 @@
 <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-1668x2388.png">
 <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-2048x2732.png">
 
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script>
 /* tema: o escolhido pela pessoa, ou o do sistema */
 (function (d) {
@@ -69,6 +70,7 @@
   </nav>
   <div class="acts">
     <button type="button" class="btn-i" id="instalar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Instalar app</span></button>
+    <button type="button" class="btn-i so" id="som" data-on="false" aria-label="Ligar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="s-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="s-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="btn-i so" id="tema" aria-label="Mudar para tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lua" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/><g class="sol"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
   </div>
 </header>
@@ -76,15 +78,21 @@
 <main>
 <section id="inicio" class="hero">
   <div class="hero-t">
-    <h1>Engenharia eléctrica e automação na Madeira, desde 2010</h1>
+    <h1><span class="vh">Engenharia eléctrica e automação na Madeira, desde 2010</span><span class="man" id="manchete" aria-hidden="true"></span><span class="fixo" aria-hidden="true">na Madeira, desde 2010</span></h1>
     <div class="hero-s">
-      <p>Projectamos, montamos, programamos e mantemos. Do quadro eléctrico à fábrica inteira, da moradia à estação de águas.</p>
+      <p>Engenharia eléctrica e automação, feitas no Funchal para casas, hotéis, fábricas e redes de água.</p>
       <div class="cta"><a class="btn" href="#contacto">Falar connosco</a><a class="btn alt" href="#obras">Ver obras</a></div>
       <p class="estado" data-estado></p>
     </div>
   </div>
   <div class="tiles" id="tiles" role="group" aria-label="Áreas principais"></div>
 </section>
+
+<div class="fios" id="fios">
+  <canvas aria-hidden="true"></canvas>
+  <p id="frase">Projectamos, montamos, programamos e mantemos. Do quadro eléctrico à fábrica inteira, da moradia à estação de águas, chave na mão.</p>
+  <span class="fi-d" aria-hidden="true"></span>
+</div>
 
 <section id="areas" class="areas">
   <div class="ar">
@@ -122,8 +130,8 @@
   <ol class="hs" id="hs"></ol>
   <div class="soc">
     <div class="soc-t"><h3>Os sócios</h3><p>Raul Mendonça e Célio Sousa estão à frente da RC Automação, na Rua do Engenho Velho, em São Martinho, no Funchal.</p><a class="btn alt" href="#contacto">Marcar uma conversa</a></div>
-    <figure><img src="img/raul-mendonca.webp" alt="Retrato de Raul Mendonça" width="720" height="900" loading="lazy"><figcaption>Raul Mendonça<span>Sócio</span></figcaption></figure>
-    <figure><img src="img/celio-sousa.webp" alt="Retrato de Célio Sousa" width="720" height="900" loading="lazy"><figcaption>Célio Sousa<span>Sócio</span></figcaption></figure>
+    <figure><svg class="sinal" viewBox="104.73 .58 17.6 17.6" aria-hidden="true"><path d="M113.53 6.17L110.31 9.39 113.53 12.6 116.74 9.39ZM109.23 9.28L113.42 5.09H113.64L117.83 9.28V9.49L113.64 13.68H113.42L109.23 9.49Z"/></svg><img src="img/raul-mendonca.webp" alt="Retrato de Raul Mendonça" width="760" height="750" loading="lazy"><figcaption>Raul Mendonça<span>Sócio</span></figcaption></figure>
+    <figure><svg class="sinal" viewBox="124.84 .58 17.6 17.6" aria-hidden="true"><path d="M129.49 13.68H130.48L133.66 6.98 136.82 13.68H137.78L133.77 5.09H133.55Z"/></svg><img src="img/celio-sousa.webp" alt="Retrato de Célio Sousa" width="760" height="750" loading="lazy"><figcaption>Célio Sousa<span>Sócio</span></figcaption></figure>
   </div>
 </section>
 
@@ -177,11 +185,12 @@
 <dialog id="obra" aria-labelledby="obra-t"></dialog>
 <dialog id="ios" class="ios" aria-labelledby="ios-t"></dialog>
 
-<script src="js/logo-data.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/dados.js"></script>
-<script src="js/site.js"></script>
-<script src="js/casa.js"></script>
-<script src="js/intro.js"></script>
+<script src="js/logo-data.js?v=2"></script>
+<script src="js/logo.js?v=2"></script>
+<script src="js/dados.js?v=2"></script>
+<script src="js/site.js?v=2"></script>
+<script src="js/casa.js?v=2"></script>
+<script src="js/mexer.js?v=2"></script>
+<script src="js/intro.js?v=2"></script>
 </body>
 </html>
